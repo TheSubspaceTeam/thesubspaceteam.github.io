@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   const navHTML = `
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="${'https://' + 'fonts.' + 'googleapis.com' + '/css2?family=Silkscreen&display=swap'}">
     <style>
       header, nav, [role="banner"], [role="banner"] div, .yHy1rc, .plFg0c, .PsKE7e {
         background: none !important;
