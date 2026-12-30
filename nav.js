@@ -1,6 +1,19 @@
 document.addEventListener("DOMContentLoaded", function () {
   const navHTML = `
     <style>
+      header, nav, [role="banner"], .yHy1rc, .plFg0c, .PsKE7e {
+        background-color: transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      body {
+        background-color: #212226 !important;
+        color: #ffffff !important;
+      }
+      header a, header span, [role="banner"] a, [role="banner"] span {
+        color: #ffffff !important;
+      }
+
       .ts-nav {
         display: flex; justify-content: flex-end; align-items: center; gap: 18px;
         padding: 12px 24px; background: rgba(20, 20, 20, 0.85);
