@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
+  const fontUrl = "https://" + "fonts." + "googleapis.com" + "/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap";
   const navHTML = `
-    <link rel="stylesheet" href="${'https://' + 'fonts.' + 'googleapis.com' + '/css2?family=Silkscreen&display=swap'}">
+    <link rel="stylesheet" href="${fontUrl}">
     <style>
       header, nav, [role="banner"], [role="banner"] div, .yHy1rc, .plFg0c, .PsKE7e {
         background: none !important;
@@ -11,21 +12,20 @@ document.addEventListener("DOMContentLoaded", function () {
       body {
         background-color: #212226 !important;
         color: #ffffff !important;
-      }
-      body, body *:not(.material-icons):not([class*="icon"]) {
-        font-family: 'Silkscreen', 'Courier New', monospace !important;
+        font-family: 'Lora', Georgia, serif !important;
       }
 
       [role="region"], [role="region"] *, .U26fgb, .oKubKe {
         color: #ffffff !important;
         border-color: #ffffff !important;
+        font-family: 'Ubuntu', sans-serif !important;
       }
 
       .ts-nav {
         display: flex; justify-content: flex-end; align-items: center; gap: 16px;
         padding: 10px 24px;
         background: rgba(20, 20, 24, 0.96);
-        font-family: 'Silkscreen', 'Courier New', monospace !important;
+        font-family: 'Ubuntu', sans-serif !important;
         position: fixed;
         top: 0; left: 0; right: 0;
         z-index: 999999;
@@ -34,8 +34,8 @@ document.addEventListener("DOMContentLoaded", function () {
       .ts-dropdown { position: relative; display: inline-block; }
       .ts-btn {
         background: none; border: none; color: #fff;
-        font-family: 'Silkscreen', 'Courier New', monospace !important;
-        font-size: 13px; cursor: pointer; padding: 6px 10px;
+        font-family: 'Ubuntu', sans-serif !important;
+        font-size: 14px; cursor: pointer; padding: 6px 10px;
       }
       .ts-btn:hover { color: #4ade80; }
       .ts-menu {
@@ -48,11 +48,11 @@ document.addEventListener("DOMContentLoaded", function () {
       .ts-dropdown:hover .ts-menu { display: block; }
       .ts-menu a {
         color: #eee; padding: 8px 16px; text-decoration: none;
-        display: block; font-size: 12px;
-        font-family: 'Silkscreen', 'Courier New', monospace !important;
+        display: block; font-size: 13px;
+        font-family: 'Ubuntu', sans-serif !important;
       }
       .ts-menu a:hover { background: #2d3038; color: #4ade80; }
-      .ts-sub { padding-left: 26px !important; font-size: 11px !important; color: #bbb !important; }
+      .ts-sub { padding-left: 26px !important; font-size: 12px !important; color: #bbb !important; }
     </style>
 
     <div class="ts-nav">
