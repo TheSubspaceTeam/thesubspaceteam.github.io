@@ -1,42 +1,56 @@
 document.addEventListener("DOMContentLoaded", function () {
   const navHTML = `
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-      header, nav, [role="banner"], .yHy1rc, .plFg0c, .PsKE7e {
+      header, nav, [role="banner"], [role="banner"] div, .yHy1rc, .plFg0c, .PsKE7e {
+        background: none !important;
         background-color: transparent !important;
-        background: transparent !important;
+        background-image: none !important;
         box-shadow: none !important;
       }
       body {
         background-color: #212226 !important;
         color: #ffffff !important;
+        margin-top: 46px !important;
       }
-      header a, header span, [role="banner"] a, [role="banner"] span {
+
+      [role="region"], [role="region"] *, .U26fgb, .oKubKe {
         color: #ffffff !important;
+        border-color: #ffffff !important;
       }
 
       .ts-nav {
-        display: flex; justify-content: flex-end; align-items: center; gap: 18px;
-        padding: 12px 24px; background: rgba(20, 20, 20, 0.85);
-        font-family: 'Roboto', sans-serif; position: sticky; top: 0; z-index: 9999;
+        display: flex; justify-content: flex-end; align-items: center; gap: 16px;
+        padding: 10px 24px;
+        background: rgba(20, 20, 24, 0.95);
+        font-family: 'Silkscreen', 'Courier New', monospace !important;
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 999999;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       }
       .ts-dropdown { position: relative; display: inline-block; }
       .ts-btn {
-        background: none; border: none; color: #fff; font-size: 15px;
-        cursor: pointer; padding: 6px 10px;
+        background: none; border: none; color: #fff;
+        font-family: 'Silkscreen', 'Courier New', monospace !important;
+        font-size: 13px; cursor: pointer; padding: 6px 10px;
       }
       .ts-btn:hover { color: #4ade80; }
       .ts-menu {
         display: none; position: absolute; right: 0; top: 100%;
-        background: #222; min-width: 210px; border-radius: 4px;
-        box-shadow: 0 6px 16px rgba(0,0,0,0.5); padding: 6px 0;
+        background: #1b1c20; min-width: 250px; border-radius: 4px;
+        border: 1px solid #333;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.6); padding: 6px 0;
+        max-height: 80vh; overflow-y: auto;
       }
       .ts-dropdown:hover .ts-menu { display: block; }
       .ts-menu a {
         color: #eee; padding: 8px 16px; text-decoration: none;
-        display: block; font-size: 14px;
+        display: block; font-size: 12px;
+        font-family: 'Silkscreen', 'Courier New', monospace !important;
       }
-      .ts-menu a:hover { background: #333; color: #fff; }
-      .ts-sub { padding-left: 28px !important; font-size: 13px !important; color: #bbb !important; }
+      .ts-menu a:hover { background: #2d3038; color: #4ade80; }
+      .ts-sub { padding-left: 26px !important; font-size: 11px !important; color: #bbb !important; }
     </style>
 
     <div class="ts-nav">
@@ -91,5 +105,29 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
     </div>
   `;
+
   document.body.insertAdjacentHTML("afterbegin", navHTML);
+
+  document.querySelectorAll("*").forEach(function (el) {
+    if (!el.closest(".ts-nav")) {
+      const style = getComputedStyle(el);
+      const bg = style.backgroundColor;
+
+      if (bg === "rgb(255, 255, 255)" || bg === "#ffffff") {
+        el.style.setProperty("background", "none", "important");
+        el.style.setProperty("background-color", "transparent", "important");
+      }
+
+      if (bg.startsWith("rgb(") && bg !== "rgb(255, 255, 255)" && bg !== "rgb(33, 34, 38)" && bg !== "rgba(0, 0, 0, 0)") {
+        const rgb = bg.match(/\d+/g);
+        if (rgb && Number(rgb[1]) > Number(rgb[0]) && Number(rgb[1]) > Number(rgb[2])) {
+          el.style.setProperty("color", "#ffffff", "important");
+          el.querySelectorAll("*").forEach(child => {
+            child.style.setProperty("color", "#ffffff", "important");
+            child.style.setProperty("border-color", "#ffffff", "important");
+          });
+        }
+      }
+    }
+  });
 });
