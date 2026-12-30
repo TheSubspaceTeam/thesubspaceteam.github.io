@@ -1,4 +1,4 @@
-name: Deploy Site to GitHub Pages
+name: Inject Tags and Deploy to GitHub Pages
 
 on:
   push:
@@ -18,14 +18,61 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Inject nav.js and Open Graph tags
+        run: |
+          python3 - << 'EOF'
+          import glob, os
+
+          NAV_TAG = '<script src="nav.js"></script>'
+          BASE_URL = "https://thesubspaceteam.github.io"
+          DEFAULT_TITLE = "Project Emissary+"
+          DEFAULT_DESC = "Official site for The Subspace Team and Project Emissary+."
+          DEFAULT_IMAGE = "https://github.io"
+          THEME_COLOR = "#1a1a1a"
+
+          for filepath in glob.glob("**/*.html", recursive=True):
+              with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                  content = f.read()
+
+              updated = False
+
+              # 1. Inject nav.js before </body> if missing
+              if "nav.js" not in content and "</body>" in content:
+                  content = content.replace("</body>", f"  {NAV_TAG}\n</body>", 1)
+                  updated = True
+
+              # 2. Inject default Open Graph tags before </head> if og:title is missing
+              if 'property="og:title"' not in content and "</head>" in content:
+                  rel_path = os.path.relpath(filepath, ".").replace("\\", "/")
+                  page_url = f"{BASE_URL}/{rel_path}" if rel_path != "index.html" else f"{BASE_URL}/"
+
+                  og_block = f"""  <meta property="og:title" content="{DEFAULT_TITLE}">
+            <meta property="og:description" content="{DEFAULT_DESC}">
+            <meta property="og:url" content="{page_url}">
+            <meta property="og:type" content="website">
+            <meta property="og:image" content="{DEFAULT_IMAGE}">
+            <meta name="theme-color" content="{THEME_COLOR}">
+          </head>"""
+                  content = content.replace("</head>", og_block, 1)
+                  updated = True
+
+              if updated:
+                  with open(filepath, "w", encoding="utf-8") as f:
+                      f.write(content)
+                  print(f"Injected tags into {filepath}")
+          EOF
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
