@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   const navHTML = `
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
       header, nav, [role="banner"], [role="banner"] div, .yHy1rc, .plFg0c, .PsKE7e {
@@ -11,7 +13,9 @@ document.addEventListener("DOMContentLoaded", function () {
       body {
         background-color: #212226 !important;
         color: #ffffff !important;
-        margin-top: 46px !important;
+      }
+      body, body *:not(.material-icons):not([class*="icon"]) {
+        font-family: 'Silkscreen', 'Courier New', monospace !important;
       }
 
       [role="region"], [role="region"] *, .U26fgb, .oKubKe {
@@ -22,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .ts-nav {
         display: flex; justify-content: flex-end; align-items: center; gap: 16px;
         padding: 10px 24px;
-        background: rgba(20, 20, 24, 0.95);
+        background: rgba(20, 20, 24, 0.96);
         font-family: 'Silkscreen', 'Courier New', monospace !important;
         position: fixed;
         top: 0; left: 0; right: 0;
@@ -38,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .ts-btn:hover { color: #4ade80; }
       .ts-menu {
         display: none; position: absolute; right: 0; top: 100%;
-        background: #1b1c20; min-width: 250px; border-radius: 4px;
+        background: #1b1c20; min-width: 260px; border-radius: 4px;
         border: 1px solid #333;
         box-shadow: 0 6px 16px rgba(0,0,0,0.6); padding: 6px 0;
         max-height: 80vh; overflow-y: auto;
@@ -90,8 +94,8 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="ts-dropdown">
         <button class="ts-btn">Download ▾</button>
         <div class="ts-menu">
-          <a href="ProjectEmissaryPlus.html">Project Emissary+</a>
-          <a href="VanillaPlus.html">Vanilla+</a>
+          <a href="Project%20Emissary.html">Project Emissary+</a>
+          <a href="Vanilla.html">Vanilla+</a>
           <a href="TLoZ%20The%20Duet%20Stones.html">TLoZ: The Duet Stones</a>
         </div>
       </div>
@@ -106,7 +110,11 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   `;
 
-  document.body.insertAdjacentHTML("afterbegin", navHTML);
+  document.head.insertAdjacentHTML("beforeend", navHTML.match(/<link[\s\S]*?<\/style>/)[0]);
+  document.body.insertAdjacentHTML("afterbegin", navHTML.match(/<div class="ts-nav">[\s\S]*$/)[0]);
+
+  const navHeight = document.querySelector(".ts-nav").offsetHeight;
+  document.body.style.setProperty("padding-top", navHeight + "px", "important");
 
   document.querySelectorAll("*").forEach(function (el) {
     if (!el.closest(".ts-nav")) {
@@ -121,6 +129,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (bg.startsWith("rgb(") && bg !== "rgb(255, 255, 255)" && bg !== "rgb(33, 34, 38)" && bg !== "rgba(0, 0, 0, 0)") {
         const rgb = bg.match(/\d+/g);
         if (rgb && Number(rgb[1]) > Number(rgb[0]) && Number(rgb[1]) > Number(rgb[2])) {
+          el.style.setProperty("position", "relative", "important");
+          el.style.setProperty("top", "0px", "important");
           el.style.setProperty("color", "#ffffff", "important");
           el.querySelectorAll("*").forEach(child => {
             child.style.setProperty("color", "#ffffff", "important");
